@@ -630,3 +630,180 @@ Screenshot:
 Explanation:
 
 The **private** key (`~/.ssh/id_ed25519`) must stay private. If someone else gets it, they can log in as me anywhere that trusts the matching public key.
+
+
+## Part 6, Task 1
+
+Script `scripts/sys_report.sh`:
+
+```bash
+#!/bin/bash
+HOSTNAME=$(hostname)
+TODAY=$(date +%Y-%m-%d)
+
+echo "Hostname: $HOSTNAME"
+echo "Date: $TODAY"
+echo "User: $(whoami)"
+echo "Disk usage for /:"
+df -h /
+```
+
+Commands:
+
+```
+chmod +x scripts/sys_report.sh
+./scripts/sys_report.sh
+```
+
+Output:
+
+```
+Hostname: DESKTOP-2HHU7V6
+Date: 2026-11-29
+User: jawad
+Disk usage for /:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  954G   1% /
+```
+
+Explanation:
+
+The script stores hostname and today's date with command substitution, then prints the host, date, current user and disk usage for `/`.
+
+## Part 6, Task 2
+
+Script `scripts/backup_linux.sh`:
+
+```bash
+#!/bin/bash
+SOURCE="$HOME/assignment/linux"
+BACKUP_DIR="$HOME/assignment/backups"
+TIMESTAMP=$(date +%Y-%m-%d-%H%M)
+ARCHIVE="$BACKUP_DIR/linux-${TIMESTAMP}.tar.gz"
+
+if [ ! -d "$SOURCE" ]; then
+  echo "Error: source folder does not exist: $SOURCE" >&2
+  exit 1
+fi
+
+mkdir -p "$BACKUP_DIR"
+tar -czf "$ARCHIVE" -C "$HOME/assignment" linux
+echo "Backup created: $ARCHIVE"
+```
+
+Commands:
+
+```
+./scripts/backup_linux.sh
+tar -tzf ~/assignment/backups/linux-2026-11-29-1201.tar.gz
+# then rename source and run again
+mv ~/assignment/linux ~/assignment/linux.bak
+./scripts/backup_linux.sh
+echo $?
+mv ~/assignment/linux.bak ~/assignment/linux
+```
+
+Output (success):
+
+```
+Backup created: /home/jawad/assignment/backups/linux-2026-11-29-1201.tar.gz
+linux/
+linux/data/
+linux/data/reports/
+linux/data/archive/
+linux/report.txt
+linux/run.sh
+linux/server.log
+```
+
+Output (missing source):
+
+```
+Error: source folder does not exist: /home/jawad/assignment/linux
+1
+```
+
+Explanation:
+
+On a normal run the script creates `~/assignment/backups` if needed and writes a timestamped `.tar.gz`. When the source folder is missing it prints an error and exits with code 1, which `echo $?` confirms.
+
+## Part 6, Task 3
+
+Script `scripts/site_check.sh`:
+
+```bash
+#!/bin/bash
+CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
+
+if [ "$CODE" = "200" ]; then
+  echo "OK"
+  exit 0
+else
+  echo "FAIL $CODE"
+  exit 1
+fi
+```
+
+Commands:
+
+```
+sudo systemctl start apache2
+./scripts/site_check.sh
+echo $?
+sudo systemctl stop apache2
+./scripts/site_check.sh
+echo $?
+sudo systemctl start apache2
+```
+
+Output:
+
+```
+OK
+0
+FAIL 000
+1
+```
+
+Explanation:
+
+With apache2 running, curl gets HTTP 200 so the script prints OK and exits 0. With apache2 stopped, curl cannot connect (code 000), so it prints FAIL and exits 1.
+
+## Part 6, Task 4
+
+Commands:
+
+```
+crontab -e
+# installed line:
+# */2 * * * * /home/jawad/devops-assignment-1/scripts/site_check.sh >> /home/jawad/assignment/cron.log 2>&1
+crontab -l
+tail -n 20 ~/assignment/cron.log
+```
+
+Output:
+
+```
+*/2 * * * * /home/jawad/devops-assignment-1/scripts/site_check.sh >> /home/jawad/assignment/cron.log 2>&1
+
+OK
+OK
+```
+
+Written crontab time fields (not installed):
+
+(a) every day at 14:30:
+
+```
+30 14 * * *
+```
+
+(b) every Monday to Friday at 06:00:
+
+```
+0 6 * * 1-5
+```
+
+Explanation:
+
+I scheduled `site_check.sh` every 2 minutes with absolute paths and redirected both stdout and stderr into `~/assignment/cron.log`. After waiting, the log showed at least two successful `OK` runs.
