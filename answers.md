@@ -378,3 +378,48 @@ bb8bea1 Document Part 3 Task 2: gitignore proof and first commit
 Explanation:
 
 I created an empty private GitHub repo under JawadJokhio, added it as `origin` with the SSH URL, and pushed `main` with upstream tracking. `git remote -v` shows the SSH fetch/push URLs, and `git log --oneline` shows more than four commits from the work so far.
+
+## Part 4, Task 1
+
+Commands:
+
+```
+git checkout -b add-notes
+# create notes.md
+git add notes.md
+git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "Add notes.md with starter notes"
+# edit notes.md
+git add notes.md
+git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "Expand notes with Git tips"
+git checkout main
+git merge add-notes
+git branch -d add-notes
+git log --oneline --graph
+```
+
+Output:
+
+```
+Switched to a new branch 'add-notes'
+[add-notes c619e1c] Add notes.md with starter notes
+ 1 file changed, 3 insertions(+)
+ create mode 100644 notes.md
+[add-notes a94f3c6] Expand notes with Git tips
+ 1 file changed, 3 insertions(+)
+Switched to branch 'main'
+Updating 65dcb8f..a94f3c6
+Fast-forward
+ notes.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
+ create mode 100644 notes.md
+Deleted branch add-notes (was a94f3c6).
+* a94f3c6 Expand notes with Git tips
+* c619e1c Add notes.md with starter notes
+* 65dcb8f Add Part 2 terminal screenshots for tasks 2 and 4
+* a1c1e90 Document Part 3 Task 4: GitHub remote and push
+...
+```
+
+Explanation:
+
+This merge was a **fast-forward**. `main` had not moved since I branched, so Git just slid the `main` pointer forward to the tip of `add-notes` instead of creating a merge commit.
