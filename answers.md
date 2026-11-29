@@ -423,3 +423,50 @@ Deleted branch add-notes (was a94f3c6).
 Explanation:
 
 This merge was a **fast-forward**. `main` had not moved since I branched, so Git just slid the `main` pointer forward to the tip of `add-notes` instead of creating a merge commit.
+
+
+## Part 4, Task 2
+
+Commands:
+
+```
+echo "Hello from main" > greeting.txt
+git add greeting.txt
+git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "Add greeting.txt on main"
+git checkout -b branch-a
+echo "Hello from A" > greeting.txt
+git add greeting.txt
+git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "Change greeting to Hello from A"
+git checkout main
+git checkout -b branch-b
+echo "Hello from B" > greeting.txt
+git add greeting.txt
+git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "Change greeting to Hello from B"
+git checkout main
+git merge branch-a
+git merge branch-b
+# resolve conflict, then:
+git add greeting.txt
+git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "Resolve greeting conflict by keeping both lines"
+```
+
+Conflict markers (before resolve):
+
+```
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
+```
+
+Resolved file:
+
+```
+Hello from A
+Hello from B
+```
+
+Explanation:
+
+`<<<<<<< HEAD` marks the start of my current branch version (Hello from A). `=======` separates the two sides. `>>>>>>> branch-b` marks the end of the incoming branch version (Hello from B). Git could not auto-merge because both branches changed the same line in different ways, so it needed me to choose how to combine them.
