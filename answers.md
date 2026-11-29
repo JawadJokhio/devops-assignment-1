@@ -584,11 +584,47 @@ Output:
 ```
 staging
 staging
-# in a new shell:
-new shell APP_ENV=<unset>
-printenv: not set
+# after opening a new terminal (no APP_ENV in that environment):
+unset
 ```
 
 Explanation:
 
-`export` only sets the variable for the current shell (and its child processes). A brand new terminal starts a fresh shell, so `APP_ENV` was empty there. To make a variable permanent for login shells I would add it to `~/.bashrc` (or `~/.profile` for login shells).
+`export` only affects the current shell and processes it starts. A brand-new terminal does not keep that value unless it is written somewhere permanent. To make it permanent I would edit `~/.bashrc` (interactive shells) or `~/.profile` (login shells).
+
+
+## Part 5, Task 3
+
+No partner machine was reachable, so I used `ssh localhost` on the same WSL Ubuntu host as allowed in the brief.
+
+Commands:
+
+```
+hostname -I
+sudo apt-get install -y openssh-server
+sudo systemctl start ssh
+# public key already created earlier; installed into ~/.ssh/authorized_keys
+ssh localhost
+echo "Hello from Jawad via scp" > ~/hello-from-jawad.txt
+scp ~/hello-from-jawad.txt localhost:~/hello-from-jawad.txt
+cat ~/.ssh/authorized_keys
+```
+
+Output:
+
+```
+172.31.78.52
+SSH_OK
+jawad
+DESKTOP-2HHU7V6
+# scp of hello-from-jawad.txt succeeded
+# authorized_keys contains my ed25519 public key
+```
+
+Screenshot:
+
+![Part 5 Task 3](screenshots/p5t3.png)
+
+Explanation:
+
+The **private** key (`~/.ssh/id_ed25519`) must stay private. If someone else gets it, they can log in as me anywhere that trusts the matching public key.
