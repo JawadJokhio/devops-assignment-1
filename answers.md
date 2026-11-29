@@ -298,3 +298,49 @@ Reading state information...
 Explanation:
 
 `whoami` shows I am logged in as `jawad`, and `groups` shows I am in the `sudo` group among others. Using `sudo` for a single command like `apt update` is safer than staying logged in as root, because you only get elevated rights for that one command and then drop back to a normal user — so a typo or a bad script is less likely to damage the whole system.
+
+## Part 3, Task 3
+
+Commands:
+
+```
+# edited README.md (added student ID note)
+git status
+git add README.md
+git status
+git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "Update README with student ID note"
+git status
+```
+
+Output:
+
+```
+=== STEP 1: git status after edit (working directory) ===
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -a")
+
+=== STEP 3: git status after add (staging area) ===
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   README.md
+
+=== STEP 4: git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" ===
+[main 4aae8b7] Update README with student ID note
+ 1 file changed, 2 insertions(+)
+
+=== STEP 5: git status after commit ===
+On branch main
+nothing to commit, working tree clean
+```
+
+Explanation:
+
+- After editing, the change lived only in the **working directory** (`Changes not staged for commit`).
+- After `git add README.md`, it moved to the **staging area** (`Changes to be committed`).
+- After `git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>"`, it was stored in the **repository** history, and the working tree was clean again.
