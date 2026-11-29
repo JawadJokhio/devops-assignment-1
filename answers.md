@@ -141,3 +141,160 @@ Changes to be committed:
 Explanation:
 
 I added a `.gitignore` that covers `*.log`, `tmp/` and `.env`. After creating `server.log`, a file under `tmp/`, and `.env`, none of them showed up in `git status`, which is what we want — only the three project files were listed and committed.
+
+## Part 2, Task 1
+
+Commands:
+
+```
+mkdir -p ~/assignment/linux/data/reports ~/assignment/linux/data/archive
+ls -R ~/assignment/linux
+```
+
+Output:
+
+```
+/home/jawad/assignment/linux:
+data
+
+/home/jawad/assignment/linux/data:
+archive
+reports
+
+/home/jawad/assignment/linux/data/archive:
+
+/home/jawad/assignment/linux/data/reports:
+```
+
+Explanation:
+
+I used `mkdir -p` so both nested paths were created in one go without errors if a parent folder was missing. `ls -R` confirms the `data/reports` and `data/archive` structure under `~/assignment/linux`.
+
+## Part 2, Task 2
+
+Commands:
+
+```
+cd ~/assignment/linux
+touch report.txt run.sh
+chmod 640 report.txt
+chmod 754 run.sh
+ls -l report.txt run.sh
+```
+
+Output:
+
+```
+-rw-r----- 1 jawad jawad 0 Nov 29 10:59 report.txt
+-rwxr-xr-- 1 jawad jawad 0 Nov 29 10:59 run.sh
+```
+
+Screenshot:
+
+![Part 2 Task 2](screenshots/p2t2.png)
+
+Explanation:
+
+- `report.txt` used **640** → `rw-r-----`. Owner can read and write; group can only read; others have no access.
+- `run.sh` used **754** → `rwxr-xr--`. Owner can read, write and execute; group can read and execute; others can only read.
+
+## Part 2, Task 3
+
+Commands:
+
+```
+printf 'INFO start\nERROR disk full\nINFO user login\nWARN slow response\nERROR timeout\nINFO user logout\nERROR disk full\nINFO backup done\nWARN memory high\nERROR timeout\nINFO restart\nERROR disk full\n' > server.log
+grep -c ERROR server.log
+grep -c WARN server.log
+grep ERROR server.log | grep disk
+```
+
+Output:
+
+```
+5
+2
+ERROR disk full
+ERROR disk full
+ERROR disk full
+```
+
+Explanation:
+
+There are **5** ERROR lines and **2** WARN lines. Piping `grep ERROR` into `grep disk` keeps only the lines that mention both, which are the three `ERROR disk full` entries. (`server.log` itself is ignored by Git because of `*.log` in `.gitignore`.)
+
+## Part 2, Task 4
+
+Commands:
+
+```
+sleep 600 &
+ps aux | grep '[s]leep'
+kill 429
+sleep 600 &
+ps -p 437 -o pid,stat,cmd
+kill -9 437
+```
+
+Output:
+
+```
+=== start first sleep ===
+background PID1=429
+=== ps find sleep ===
+    PID STAT CMD
+    429 S+   sleep 600
+jawad        429  0.0  0.0  17652  8048 pts/0    S+   11:01   0:00 sleep 600
+=== kill (SIGTERM) ===
+=== after kill ===
+process 429 is gone
+=== start second sleep ===
+background PID2=437
+    PID STAT CMD
+    437 S+   sleep 600
+=== kill -9 (SIGKILL) ===
+437 Killed                     sleep 600
+=== after kill -9 ===
+process 437 is gone
+```
+
+Screenshot:
+
+![Part 2 Task 4](screenshots/p2t4.png)
+
+Explanation:
+
+`kill` (no number) sends SIGTERM, which asks the process to exit cleanly so it can finish work or free resources. `kill -9` sends SIGKILL, which the kernel forces immediately and the process cannot catch or ignore — I would only use that when a process ignores SIGTERM or is stuck.
+
+## Part 2, Task 5
+
+Commands:
+
+```
+whoami
+groups
+sudo apt update
+```
+
+Output:
+
+```
+jawad
+jawad adm cdrom sudo dip plugdev users
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Hit:2 http://archive.ubuntu.com/ubuntu resolute InRelease
+Get:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Fetched 5245 kB in 4s (1468 kB/s)
+Reading package lists...
+Building dependency tree...
+Reading state information...
+67 packages can be upgraded. Run 'apt list --upgradable' to see them.
+```
+
+Explanation:
+
+`whoami` shows I am logged in as `jawad`, and `groups` shows I am in the `sudo` group among others. Using `sudo` for a single command like `apt update` is safer than staying logged in as root, because you only get elevated rights for that one command and then drop back to a normal user — so a typo or a bad script is less likely to damage the whole system.
