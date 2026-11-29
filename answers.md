@@ -514,3 +514,53 @@ https://github.com/JawadJokhio/devops-assignment-1/issues/2
 Explanation:
 
 Creating the issue with the documentation label, then pushing a commit whose message included Closes #2, closed the issue automatically.
+
+
+## Part 5, Task 1
+
+Commands:
+
+```
+sudo apt-get install -y apache2
+sudo systemctl status apache2 --no-pager
+sudo systemctl stop apache2
+systemctl is-active apache2
+sudo systemctl start apache2
+systemctl is-active apache2
+sudo systemctl enable apache2
+systemctl is-enabled apache2
+sudo journalctl -u apache2 --since today --no-pager
+```
+
+Output (key lines):
+
+```
+# after freeing port 80 (nginx was already using it):
+active
+? apache2.service - The Apache HTTP Server
+     Active: active (running)
+
+# after stop:
+inactive
+? apache2.service - The Apache HTTP Server
+     Active: inactive (dead)
+
+# after start again:
+active
+
+# enable:
+enabled
+
+# journalctl (today) includes:
+Nov 29 11:49:15 ... systemd[1]: Started apache2.service - The Apache HTTP Server.
+Nov 29 11:49:15 ... systemd[1]: Stopped apache2.service - The Apache HTTP Server.
+Nov 29 11:49:15 ... systemd[1]: Started apache2.service - The Apache HTTP Server.
+```
+
+Screenshot:
+
+![Part 5 Task 1](screenshots/p5t1.png)
+
+Explanation:
+
+`systemctl start` starts the service right now for this session. `systemctl enable` only makes it start automatically on boot ? it does not by itself start it immediately. Port 80 was first taken by nginx on this machine, so I stopped nginx once so apache2 could bind and the rest of the checks could run.
