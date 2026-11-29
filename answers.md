@@ -387,10 +387,10 @@ Commands:
 git checkout -b add-notes
 # create notes.md
 git add notes.md
-git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "Add notes.md with starter notes"
+git commit -m "Add notes.md with starter notes"
 # edit notes.md
 git add notes.md
-git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "Expand notes with Git tips"
+git commit -m "Expand notes with Git tips"
 git checkout main
 git merge add-notes
 git branch -d add-notes
@@ -432,22 +432,22 @@ Commands:
 ```
 echo "Hello from main" > greeting.txt
 git add greeting.txt
-git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "Add greeting.txt on main"
+git commit -m "Add greeting.txt on main"
 git checkout -b branch-a
 echo "Hello from A" > greeting.txt
 git add greeting.txt
-git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "Change greeting to Hello from A"
+git commit -m "Change greeting to Hello from A"
 git checkout main
 git checkout -b branch-b
 echo "Hello from B" > greeting.txt
 git add greeting.txt
-git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "Change greeting to Hello from B"
+git commit -m "Change greeting to Hello from B"
 git checkout main
 git merge branch-a
 git merge branch-b
 # resolve conflict, then:
 git add greeting.txt
-git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "Resolve greeting conflict by keeping both lines"
+git commit -m "Resolve greeting conflict by keeping both lines"
 ```
 
 Conflict markers (before resolve):
