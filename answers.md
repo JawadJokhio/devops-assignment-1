@@ -470,3 +470,47 @@ Hello from B
 Explanation:
 
 `<<<<<<< HEAD` marks the start of my current branch version (Hello from A). `=======` separates the two sides. `>>>>>>> branch-b` marks the end of the incoming branch version (Hello from B). Git could not auto-merge because both branches changed the same line in different ways, so it needed me to choose how to combine them.
+
+
+## Part 4, Task 3
+
+No partner was available, so I ran the PR workflow on my own repo (branch + tip file + PR + review comments + merge) instead of forking someone else.
+
+Commands:
+
+```
+git checkout -b add-jawad-tip
+mkdir -p tips
+# wrote tips/jawad.md
+git add tips/jawad.md
+git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "Add DevOps tips from Jawad"
+git push -u origin add-jawad-tip
+gh pr create --title "Add Jawad DevOps tips" --body "..."
+# line comment + general PR comment left via gh
+gh pr merge 1 --merge --delete-branch
+```
+
+Pull request:
+
+https://github.com/JawadJokhio/devops-assignment-1/pull/1
+
+Partner PR: N/A (no partner). Note: GitHub does not allow approving your own pull request, so I left two comments (one on a specific line) and merged.
+
+## Part 4, Task 4
+
+Commands:
+
+```
+gh issue create --title "Add Part 6 notes" --label documentation
+git add notes/part6.md
+git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "Add Part 6 notes placeholder. Closes #2"
+git push
+```
+
+Closed issue:
+
+https://github.com/JawadJokhio/devops-assignment-1/issues/2
+
+Explanation:
+
+Creating the issue with the documentation label, then pushing a commit whose message included Closes #2, closed the issue automatically.
