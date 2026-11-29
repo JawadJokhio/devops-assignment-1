@@ -564,3 +564,31 @@ Screenshot:
 Explanation:
 
 `systemctl start` starts the service right now for this session. `systemctl enable` only makes it start automatically on boot ? it does not by itself start it immediately. Port 80 was first taken by nginx on this machine, so I stopped nginx once so apache2 could bind and the rest of the checks could run.
+
+
+## Part 5, Task 2
+
+Commands:
+
+```
+export APP_ENV=staging
+echo $APP_ENV
+printenv APP_ENV
+# then open a new terminal / new bash and check again
+echo $APP_ENV
+printenv APP_ENV
+```
+
+Output:
+
+```
+staging
+staging
+# in a new shell:
+new shell APP_ENV=<unset>
+printenv: not set
+```
+
+Explanation:
+
+`export` only sets the variable for the current shell (and its child processes). A brand new terminal starts a fresh shell, so `APP_ENV` was empty there. To make a variable permanent for login shells I would add it to `~/.bashrc` (or `~/.profile` for login shells).
