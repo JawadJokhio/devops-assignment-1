@@ -344,3 +344,37 @@ Explanation:
 - After editing, the change lived only in the **working directory** (`Changes not staged for commit`).
 - After `git add README.md`, it moved to the **staging area** (`Changes to be committed`).
 - After `git commit`, it was stored in the **repository** history, and the working tree was clean again.
+
+## Part 3, Task 4
+
+Commands:
+
+```
+gh repo create devops-assignment-1 --private --source=. --remote=origin --push
+git remote -v
+git log --oneline
+```
+
+Output:
+
+```
+https://github.com/JawadJokhio/devops-assignment-1
+To github.com:JawadJokhio/devops-assignment-1.git
+ * [new branch]      HEAD -> main
+branch 'main' set up to track 'origin/main'.
+
+origin	git@github.com:JawadJokhio/devops-assignment-1.git (fetch)
+origin	git@github.com:JawadJokhio/devops-assignment-1.git (push)
+
+1266f34 Clean Part 3 Task 3 answers wording
+981f6c7 Document Part 3 Task 3: working, staging and repository areas
+4aae8b7 Update README with student ID note
+57565e6 Add Part 2 Linux command line answers
+c576696 Add Part 1 DevOps concepts answers
+bb8bea1 Document Part 3 Task 2: gitignore proof and first commit
+119d7b5 Initial commit: README, answers skeleton and gitignore
+```
+
+Explanation:
+
+I created an empty private GitHub repo under JawadJokhio, added it as `origin` with the SSH URL, and pushed `main` with upstream tracking. `git remote -v` shows the SSH fetch/push URLs, and `git log --oneline` shows more than four commits from the work so far.
