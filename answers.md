@@ -561,6 +561,8 @@ Screenshot:
 
 ![Part 5 Task 1](screenshots/p5t1.png)
 
+![Part 5 Task 1 continued](screenshots/p5t1b.png)
+
 Explanation:
 
 `systemctl start` starts the service right now for this session. `systemctl enable` only makes it start automatically on boot ? it does not by itself start it immediately. Port 80 was first taken by nginx on this machine, so I stopped nginx once so apache2 could bind and the rest of the checks could run.
